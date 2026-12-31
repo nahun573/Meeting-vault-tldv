@@ -516,7 +516,7 @@
         <span class="eyebrow" style="background:rgba(255,255,255,0.14); color:#e0e7ff;">Launch waitlist</span>
         <h2 id="waitlist-title">Be first when Meeting Vault opens its doors.</h2>
         <p>Payments are switched off until the release checklist passes on a real tl;dv account. Leave your email and we'll send one message the day the extension and checkout go live — nothing else.</p>
-        <!-- TODO(waitlist): connect this form to your email provider (e.g. Buttondown / ConvertKit / MailerLite) by setting WAITLIST_ENDPOINT in the script below. Until then the button just tells visitors the form isn't connected. -->
+        <!-- Waitlist connected to Formspree (mrpkdabg) -> emails forwarded to owner inbox -->
         <form id="waitlistForm" novalidate>
           <label class="sr-only" for="waitlistEmail">Email address</label>
           <input id="waitlistEmail" type="email" placeholder="you@company.com" autocomplete="email" required>
@@ -545,7 +545,7 @@
 <script>
   // No external scripts, no analytics. Just two tiny interactions.
   (function () {
-    var WAITLIST_ENDPOINT = ''; // TODO(waitlist): set to your provider's form endpoint before launch.
+    var WAITLIST_ENDPOINT = 'https://formspree.io/f/mrpkdabg';
 
     var form = document.getElementById('waitlistForm');
     var msg = document.getElementById('waitlistMsg');
@@ -570,7 +570,7 @@
       }
       var body = new URLSearchParams();
       body.set('email', value);
-      fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+      fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
           form.reset();
